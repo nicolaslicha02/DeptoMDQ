@@ -79,7 +79,7 @@ export function crearApi({ store, env, now = Date.now }) {
     } else if (e?.tipo === 'consulta') {
       if (e.llegada === undefined && e.salida === undefined) {
         detalle = 'consulta/sin-fechas';
-      } else if (fechaValida(e.llegada) && fechaValida(e.salida) && entero(e.adultos, 1, 4) && entero(e.ninos, 0, 2)) {
+      } else if (fechaValida(e.llegada) && fechaValida(e.salida) && entero(e.adultos, 1, 6) && entero(e.ninos, 0, 6)) {
         detalle = `consulta/${e.llegada}_${e.salida}_${e.adultos}_${e.ninos}`;
       }
     }

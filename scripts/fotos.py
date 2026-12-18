@@ -72,3 +72,11 @@ playa("1000077991.jpg", "atardecer.jpg", 1100)
 playa("1000077310.jpg", "acantilados.jpg", 1100, sombras=0.14)
 playa("1000079009.jpg", "escollera.jpg", 1100, color=1.02)
 playa("1000078307.jpg", "costa.jpg", 1100)
+
+# Versiones grandes: se descargan solo cuando alguien abre la foto.
+for origen, nombre in [("1000077991.jpg", "atardecer"), ("1000077310.jpg", "acantilados"), ("1000079009.jpg", "escollera"), ("1000078307.jpg", "costa")]:
+    playa(origen, f"{nombre}-grande.jpg", 2000, color=1.02 if nombre == "escollera" else 1.08, sombras=0.14 if nombre == "acantilados" else 0.08, calidad=80)
+interior("1000086133.jpg", "dormitorio-cama-grande.jpg", 0.1, 0.7, ancho=2000)
+
+# Foto para la vista previa cuando se comparte el link (WhatsApp la muestra de 1200x630, y pesa poco para que cargue al instante).
+playa("1000084901.jpg", "compartir.jpg", 1200, calidad=80, giro=1.4, recorte=(0, 0.12, 1, 0.82))

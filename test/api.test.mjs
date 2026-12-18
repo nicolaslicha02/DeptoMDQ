@@ -120,6 +120,16 @@ test('cuenta personas, visitas y consultas por día', async () => {
   ]);
 });
 
+test('acepta consultas de hasta 6 adultos y 6 chicos, y rechaza más', async () => {
+  const { pedir, sesion } = armar();
+  const consulta = (adultos, ninos) => pedir('/api/evento', { method: 'POST', body: { tipo: 'consulta', llegada: '2027-01-02', salida: '2027-01-09', adultos, ninos } });
+  assert.equal((await consulta(6, 6)).status, 204);
+  assert.equal((await consulta(7, 0)).status, 400);
+  assert.equal((await consulta(2, 7)).status, 400);
+  const datos = await (await pedir('/api/stats?dias=7', { cookie: await sesion() })).json();
+  assert.deepEqual(datos.fechas.map((f) => [f.adultos, f.ninos]), [[6, 6]]);
+});
+
 test('el día se cuenta con la hora argentina', async () => {
   const { pedir, sesion } = armar({ ahora: '2026-12-18T01:30:00Z' });
   await pedir('/api/evento', { method: 'POST', body: { tipo: 'visita', nuevo: true } });

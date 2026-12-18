@@ -28,7 +28,7 @@ export const resumenEstadia = ({ llegada, salida }) =>
 // Los *asteriscos* se ven en negrita en WhatsApp.
 export function mensajeConsulta({ llegada, salida, adultos, ninos }) {
   const personas = [plural(adultos, 'adulto', 'adultos')];
-  if (ninos > 0) personas.push(plural(ninos, 'chico', 'chicos'));
+  if (ninos > 0) personas.push(`${plural(ninos, 'chico', 'chicos')} ${ninos === 1 ? 'menor' : 'menores'} de 12 años`);
   const n = noches(llegada, salida);
   return [
     SALUDO,

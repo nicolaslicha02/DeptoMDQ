@@ -35,7 +35,7 @@ test('el mensaje saluda a Laura y dice cuántas noches, de qué día a qué día
       '*Son 7 noches*\n' +
       'Desde el *sábado 2 de enero de 2027*\n' +
       'Hasta el *sábado 9 de enero de 2027*\n\n' +
-      'Somos 4 adultos y 1 chico.\n\n' +
+      'Somos 4 adultos y 1 chico menor de 12 años.\n\n' +
       '¿Está disponible? ¡Muchas gracias!',
   );
 });
@@ -44,6 +44,8 @@ test('el mensaje usa singular y omite los chicos si no hay', () => {
   const m = mensajeConsulta({ ...base, salida: '2027-01-03', adultos: 1, ninos: 0 });
   assert.match(m, /\*Es 1 noche\*\n/);
   assert.match(m, /Somos 1 adulto\.\n/);
+  const dos = mensajeConsulta({ ...base, ninos: 2 });
+  assert.match(dos, /Somos 4 adultos y 2 chicos menores de 12 años\.\n/);
 });
 
 test('sin fechas también saluda a Laura', () => {

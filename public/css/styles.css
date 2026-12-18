@@ -35,7 +35,7 @@ a { color: var(--mar); }
 .nav a { color: #fff; text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
 .marca { margin-right: auto; font: 400 1.35rem var(--titulos); }
-.nav .nav-boton { padding: .45rem 1.15rem; border-radius: 99px; background: var(--sol); color: var(--tinta); }
+.nav .nav-boton { white-space: nowrap; padding: .45rem 1.15rem; border-radius: 99px; background: var(--sol); color: var(--tinta); }
 .portada-texto { padding-top: clamp(1rem, 5vh, 3.5rem); text-shadow: 0 2px 16px rgb(6 40 70 / .5); }
 .portada-texto h1 { max-width: 15ch; }
 .portada-texto p { max-width: 32ch; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; }
@@ -50,7 +50,9 @@ a { color: var(--mar); }
   background: repeating-linear-gradient(135deg, var(--coral) 0 16px, var(--espuma) 16px 28px, var(--mar) 28px 44px, var(--espuma) 44px 56px);
   box-shadow: 0 30px 50px -28px rgb(17 50 71 / .55);
 }
-.carta-datos, .carta-mensaje { background: var(--espuma); padding: clamp(1.25rem, 3.5vw, 2.25rem); }
+.carta-datos, .carta-mensaje, .carta-envio { background: var(--espuma); padding: clamp(1.25rem, 3.5vw, 2.25rem); }
+.carta-datos { padding-bottom: 0; }
+.carta-envio { padding-top: 1.5rem; }
 .carta-datos { position: relative; }
 .carta-datos h3 { color: var(--mar); margin-bottom: 1.5rem; max-width: 9ch; min-height: 3rem; }
 .estampilla { position: absolute; top: 1rem; right: 1rem; width: 72px; height: 88px; object-fit: cover; object-position: 50% 30%; padding: 5px; background: #fff; border: 2px dashed #c9b891; rotate: 4deg; }
@@ -62,7 +64,7 @@ input[type='date'] { width: 100%; min-width: 0; min-height: 58px; padding: .5rem
 input[aria-invalid='true'] { border-color: var(--coral); background: #fdecea; }
 .resumen { grid-column: 1 / -1; margin: 0; padding: .7rem 1rem; border-radius: 10px; background: var(--sol); font-weight: 800; }
 .contador { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 56px 3rem 56px; align-items: center; gap: .5rem; font-weight: 800; }
-.contador small { display: block; font-weight: 600; font-size: .9rem; }
+.contador small { display: block; font-weight: 600; font-size: 1rem; }
 .contador small:empty { display: none; }
 .contador input { width: 100%; border: 0; background: none; text-align: center; font: 800 1.6rem var(--cuerpo); color: var(--tinta); }
 .contador button { height: 56px; border: 2px solid var(--mar); border-radius: 50%; background: #fff; color: var(--mar); font: 800 1.8rem/1 var(--cuerpo); cursor: pointer; }
@@ -77,8 +79,11 @@ fieldset .error, fieldset .ayuda, fieldset .boton { grid-column: 1 / -1; }
 .boton-sol { background: var(--sol); color: var(--tinta); }
 .boton-sol:hover { background: #fff; }
 .nota { margin: 0; text-align: center; }
-.nota a { display: block; margin-top: .4rem; }
-.carta-mensaje { border-top: 2px dashed #c9b891; }
+.sin-fechas { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 2px dashed #c9b891; text-align: center; }
+.sin-fechas p { margin: 0 0 .75rem; font-weight: 800; }
+.boton-borde { width: 100%; background: none; border: 3px solid #0f7a41; color: #0f7a41; }
+.boton-borde:hover { background: #0f7a41; color: #fff; }
+.carta-mensaje { border-block: 2px dashed #c9b891; }
 .carta-titulo { font-weight: 800; color: var(--mar); }
 .globo { margin: 0; padding: 1.1rem 1.25rem; white-space: pre-wrap; background: #dcf8c6; border-radius: 4px 16px 16px 16px; }
 
@@ -138,12 +143,27 @@ fieldset .error, fieldset .ayuda, fieldset .boton { grid-column: 1 / -1; }
 .visor::backdrop { background: rgb(5 28 45 / .92); }
 .visor img { max-height: 76vh; margin-inline: auto; }
 .visor p { margin: .6rem 0; font-weight: 800; }
-.visor-controles { display: flex; justify-content: center; gap: .5rem; }
+.visor-controles { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .visor button { min-height: 52px; padding: .5rem 1.1rem; border: 2px solid var(--mar); border-radius: 99px; background: none; color: var(--mar); font: 800 1rem var(--cuerpo); cursor: pointer; }
+.visor-zoom { display: none; }
+
+/* En celular y tablet: la foto ocupa toda la pantalla */
+@media (max-width: 819px) {
+  .visor[open] { display: flex; flex-direction: column; }
+  .visor { width: 100%; max-width: 100%; height: 100%; height: 100dvh; max-height: 100%; max-height: 100dvh; margin: 0; padding: 0; border-radius: 0; background: #06141f; color: #fff; }
+  .visor-foto { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .visor img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
+  .visor.ampliada img { width: 220%; height: auto; min-height: 100%; }
+  .visor-controles { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 .5rem max(.6rem, env(safe-area-inset-bottom)); }
+  .visor button { padding: .4rem; border-color: #fff; color: #fff; }
+  .visor .visor-zoom { display: block; grid-column: 1 / -1; grid-row: 1; background: var(--sol); border-color: var(--sol); color: var(--tinta); }
+}
 
 @media (min-width: 820px) {
-  .carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .carta-mensaje { order: -1; border-top: 0; border-right: 2px dashed #c9b891; }
+  .carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mensaje datos" "mensaje envio"; }
+  .carta-datos { grid-area: datos; margin-bottom: -1px; }
+  .carta-envio { grid-area: envio; }
+  .carta-mensaje { grid-area: mensaje; border-block: 0; border-right: 2px dashed #c9b891; }
   .fotos-depto { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .fotos-depto .postal { grid-column: span 2; }
   .fotos-depto .apaisada { grid-column: span 3; }
@@ -159,7 +179,9 @@ fieldset .error, fieldset .ayuda, fieldset .boton { grid-column: 1 / -1; }
   .contador { grid-template-columns: minmax(0, 1fr) 48px 2rem 48px; gap: .35rem; }
   .contador button { height: 48px; }
   .carta { padding: 8px; }
-  .carta-datos, .carta-mensaje { padding: 1.1rem .9rem; }
+  .carta-datos, .carta-mensaje, .carta-envio { padding: 1.1rem .9rem; }
+  .carta-datos { padding-bottom: 0; }
+  .carta-envio { padding-top: 1.25rem; }
 }
 
 @media (max-width: 819px) {

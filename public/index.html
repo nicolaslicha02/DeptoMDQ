@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vacaciones en familia en Mar del Plata, a 250 m del mar · Departamento en la Peatonal</title>
   <meta name="description" content="Departamento en la Peatonal San Martín, a 250 metros de la playa. Ideal para 4 personas, hasta 6 con 2 chicos. Trato directo con el dueño.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://depto-mar-del-plata.netlify.app/">
+  <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Vacaciones en familia a 250 metros del mar">
   <meta property="og:description" content="Departamento en la Peatonal San Martín, Mar del Plata. Ideal para 4, hasta 6 con 2 chicos.">
+  <meta property="og:image" content="https://depto-mar-del-plata.netlify.app/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Playa de Mar del Plata con olas suaves y la ciudad al fondo">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b4a6f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b4a6f'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23ffc857'/%3E%3Cpath d='M3 21q6.5-6 13 0t13 0' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +33,7 @@
       <span class="marca">Depto en la Peatonal</span>
       <a href="#depto">El depto</a>
       <a href="#zona">La zona</a>
-      <a class="nav-boton" href="#consulta">Consultar fechas</a>
+      <a class="nav-boton" href="#consulta">Consultar</a>
     </nav>
     <div class="portada-texto ancho">
       <h1>Vacaciones en familia, a 250 metros del mar</h1>
@@ -50,14 +58,14 @@
               <g transform="translate(248 23) scale(.66)"><use href="#persona"/></g>
             </g>
           </svg>
-          <figcaption><strong>Ideal para 4.</strong> Hasta 6, siendo dos chicos.</figcaption>
+          <figcaption><strong>Ideal para 4.</strong> Hasta 6, siendo dos chicos menores de 12 años.</figcaption>
         </figure>
       </div>
 
       <div class="fotos-depto">
         <button type="button" class="foto postal apaisada"><img src="img/living.jpg" alt="Living comedor con mesa grande y camas diván" loading="lazy"><span>Living comedor con camas</span></button>
         <button type="button" class="foto postal apaisada"><img src="img/living-tv.jpg" alt="Living comedor con camas, TV y ventilador" loading="lazy"><span>Living comedor con camas</span></button>
-        <button type="button" class="foto postal"><img src="img/dormitorio-cama.jpg" alt="Dormitorio con cama matrimonial y mesa de luz" loading="lazy"><span>Dormitorio</span></button>
+        <button type="button" class="foto postal"><img src="img/dormitorio-cama.jpg" data-grande="img/dormitorio-cama-grande.jpg" alt="Dormitorio con cama matrimonial y mesa de luz" loading="lazy"><span>Dormitorio</span></button>
         <button type="button" class="foto postal"><img src="img/cocina.jpg" alt="Cocina con horno, microondas y vajilla" loading="lazy"><span>Cocina</span></button>
         <button type="button" class="foto postal"><img src="img/bano.jpg" alt="Baño completo" loading="lazy"><span>Baño completo</span></button>
       </div>
@@ -85,10 +93,10 @@
           <li><strong>A pocas cuadras</strong><span>la Rambla con las famosas estatuas de los lobos marinos, el Casino y la Plaza San Martín.</span></li>
         </ul>
         <div class="postales">
-          <button type="button" class="foto postal"><img src="img/atardecer.jpg" alt="Atardecer naranja sobre las rocas y el mar" loading="lazy"><span>Atardeceres así</span></button>
-          <button type="button" class="foto postal"><img src="img/escollera.jpg" alt="Escollera de piedra y mar verde bajo el cielo azul" loading="lazy"><span>Mates en la escollera</span></button>
-          <button type="button" class="foto postal"><img src="img/acantilados.jpg" alt="Playa angosta al pie de acantilados" loading="lazy"><span>Un paseo a los acantilados</span></button>
-          <button type="button" class="foto postal"><img src="img/costa.jpg" alt="La ciudad sobre la costa bajo un cielo con nubes" loading="lazy"><span>La costa marplatense</span></button>
+          <button type="button" class="foto postal"><img src="img/atardecer.jpg" data-grande="img/atardecer-grande.jpg" alt="Atardecer naranja sobre las rocas y el mar" loading="lazy"><span>Atardeceres así</span></button>
+          <button type="button" class="foto postal"><img src="img/escollera.jpg" data-grande="img/escollera-grande.jpg" alt="Escollera de piedra y mar verde bajo el cielo azul" loading="lazy"><span>Mates en la escollera</span></button>
+          <button type="button" class="foto postal"><img src="img/acantilados.jpg" data-grande="img/acantilados-grande.jpg" alt="Playa angosta al pie de acantilados" loading="lazy"><span>Un paseo a los acantilados</span></button>
+          <button type="button" class="foto postal"><img src="img/costa.jpg" data-grande="img/costa-grande.jpg" alt="La ciudad sobre la costa bajo un cielo con nubes" loading="lazy"><span>La costa marplatense</span></button>
         </div>
         <a class="boton boton-sol" href="https://www.google.com/maps/search/?api=1&query=San+Mart%C3%ADn+2200%2C+Mar+del+Plata" target="_blank" rel="noopener">Ver la zona en el mapa</a>
       </div>
@@ -97,7 +105,7 @@
     <section class="consulta ancho" id="consulta" aria-labelledby="consulta-titulo">
       <div class="reserva-intro">
         <h2>¿Armamos las valijas?</h2>
-        <p>Elegí las fechas, mandame tu consulta y te llamo.</p>
+        <p>Elegí las fechas, mandame tu consulta y te respondo.</p>
       </div>
       <form class="carta" id="form" novalidate>
         <div class="carta-datos">
@@ -120,26 +128,30 @@
               <button type="button" data-contar="adultos" data-paso="1" aria-label="Un adulto más">+</button>
             </div>
             <div class="contador">
-              <span id="et-ninos">Chicos<small>hasta 2</small></span>
+              <span id="et-ninos">Chicos<small>menores de 12 años</small></span>
               <button type="button" data-contar="ninos" data-paso="-1" aria-label="Un chico menos">−</button>
               <input type="text" name="ninos" value="0" readonly tabindex="-1" aria-labelledby="et-ninos">
               <button type="button" data-contar="ninos" data-paso="1" aria-label="Un chico más">+</button>
             </div>
           </fieldset>
 
+        </div>
+        <div class="carta-mensaje">
+          <p class="carta-titulo">Así va a llegar tu mensaje</p>
+          <p class="globo" id="mensaje">Elegí los días y acá se escribe solo.</p>
+        </div>
+        <div class="carta-envio">
           <fieldset>
             <legend><b>3</b> Mandá el mensaje</legend>
             <p class="error" id="error" role="alert"></p>
             <button class="boton boton-whatsapp" type="submit">Enviar por WhatsApp</button>
             <p class="ayuda">Se abre WhatsApp con el mensaje ya escrito. Solo tenés que tocar enviar.</p>
           </fieldset>
-          <p class="nota">Trato directo con el dueño, sin comisiones.
-            <a id="sin-fechas" href="https://wa.me/5492245402684?text=Hola%20Laura%2C%20%C2%BFc%C3%B3mo%20est%C3%A1s%3F">Preguntar sin fechas</a>
-          </p>
-        </div>
-        <div class="carta-mensaje">
-          <p class="carta-titulo">Así va a llegar tu mensaje</p>
-          <p class="globo" id="mensaje">Elegí los días y acá se escribe solo.</p>
+          <p class="nota">Trato directo con el dueño, sin comisiones.</p>
+          <div class="sin-fechas">
+            <p>¿Todavía no sabés las fechas?</p>
+            <a class="boton boton-borde" id="sin-fechas" href="https://wa.me/5492245402684?text=Hola%20Laura%2C%20%C2%BFc%C3%B3mo%20est%C3%A1s%3F">Preguntar por WhatsApp</a>
+          </div>
         </div>
       </form>
     </section>
@@ -152,12 +164,13 @@
   <a class="barra-fija boton boton-whatsapp" id="barra" href="#consulta" hidden>Consultar fechas</a>
 
   <dialog class="visor" id="visor" aria-label="Foto ampliada">
-    <img id="visor-img" src="data:," alt="">
+    <div class="visor-foto" id="visor-foto"><img id="visor-img" src="data:," alt=""></div>
     <p id="visor-texto"></p>
     <div class="visor-controles">
       <button type="button" data-paso="-1">← Anterior</button>
       <button type="button" data-cerrar>Cerrar ✕</button>
       <button type="button" data-paso="1">Siguiente →</button>
+      <button type="button" class="visor-zoom" id="visor-zoom">Agrandar +</button>
     </div>
   </dialog>
 </body>

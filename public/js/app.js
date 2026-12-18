@@ -38,7 +38,7 @@ const datos = () => ({
 });
 
 const SIN_DATOS = $('#mensaje').textContent;
-const LIMITES = { adultos: [1, 4], ninos: [0, 2] };
+const LIMITES = { adultos: [1, 6], ninos: [0, 6] };
 
 // Muestra en negrita lo que WhatsApp va a mostrar en negrita (*así*).
 function mostrarMensaje(texto) {
@@ -112,23 +112,61 @@ const visor = $('#visor');
 const fotos = [...document.querySelectorAll('.foto')];
 let actual = 0;
 
+function ampliar(si) {
+  visor.classList.toggle('ampliada', si);
+  $('#visor-zoom').textContent = si ? 'Achicar −' : 'Agrandar +';
+  const caja = $('#visor-foto');
+  // Al agrandar arranca mirando el centro de la foto.
+  caja.scrollTo((caja.scrollWidth - caja.clientWidth) / 2, (caja.scrollHeight - caja.clientHeight) / 2);
+}
+
 function mostrar(i) {
   actual = (i + fotos.length) % fotos.length;
   const img = fotos[actual].querySelector('img');
-  $('#visor-img').src = img.src;
+  $('#visor-img').src = img.dataset.grande ?? img.src;
   $('#visor-img').alt = img.alt;
   $('#visor-texto').textContent = fotos[actual].querySelector('span').textContent;
+  ampliar(false);
 }
 
-fotos.forEach((f, i) => f.addEventListener('click', () => { mostrar(i); visor.showModal(); }));
+fotos.forEach((f, i) => f.addEventListener('click', () => {
+  mostrar(i);
+  visor.showModal();
+  history.pushState({ visor: true }, '');
+}));
+// El botón "atrás" del celular cierra la foto en vez de salir de la página.
+window.addEventListener('popstate', () => { if (visor.open) visor.close(); });
+visor.addEventListener('close', () => { if (history.state?.visor) history.back(); });
+
 visor.addEventListener('click', (e) => {
   const paso = e.target.dataset.paso;
   if (paso) mostrar(actual + Number(paso));
   else if (e.target === visor || 'cerrar' in e.target.dataset) visor.close();
+  else if (e.target.id === 'visor-zoom' || (e.target.id === 'visor-img' && matchMedia('(max-width: 819px)').matches)) {
+    ampliar(!visor.classList.contains('ampliada'));
+  }
 });
 visor.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') mostrar(actual - 1);
   if (e.key === 'ArrowRight') mostrar(actual + 1);
+});
+
+// Deslizar con el dedo pasa de foto (salvo cuando está agrandada, que sirve para recorrerla).
+let toque = null;
+$('#visor-foto').addEventListener('touchstart', (e) => {
+  toque = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null;
+}, { passive: true });
+// Sin agrandar no hay nada que recorrer: se frena el desplazamiento para que el
+// navegador no "se coma" el siguiente toque (por ejemplo el de Cerrar) creyendo que
+// todavía está frenando el deslizamiento.
+$('#visor-foto').addEventListener('touchmove', (e) => {
+  if (e.touches.length === 1 && !visor.classList.contains('ampliada')) e.preventDefault();
+}, { passive: false });
+$('#visor-foto').addEventListener('touchend', (e) => {
+  if (!toque || visor.classList.contains('ampliada')) return;
+  const dx = e.changedTouches[0].clientX - toque[0];
+  const dy = e.changedTouches[0].clientY - toque[1];
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1));
 });
 
 $('#anio').textContent = new Date().getFullYear();
