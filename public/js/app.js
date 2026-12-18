@@ -26,7 +26,7 @@ guardar('ultimaVisita', hoy);
 
 /* Consulta por WhatsApp */
 const form = $('#form');
-const { llegada, salida, adultos, ninos } = form.elements;
+const { llegada, salida, adultos, ninos, nombre } = form.elements;
 llegada.min = hoy;
 salida.min = hoy;
 
@@ -35,6 +35,7 @@ const datos = () => ({
   salida: salida.value,
   adultos: Number(adultos.value),
   ninos: Number(ninos.value),
+  nombre: nombre.value,
 });
 
 const SIN_DATOS = $('#mensaje').textContent;
@@ -67,6 +68,7 @@ function actualizar() {
   $('#resumen').hidden = !completa;
   $('#resumen').textContent = completa ? resumenEstadia(d) : '';
   mostrarMensaje(completa ? mensajeConsulta(d) : SIN_DATOS);
+  $('#sin-fechas').href = urlWhatsApp(mensajeSinFechas(d.nombre));
 }
 
 form.addEventListener('input', actualizar);
@@ -77,6 +79,8 @@ form.addEventListener('click', (e) => {
   campo.value = Number(campo.value) + Number(boton.dataset.paso);
   actualizar();
 });
+// "Listo" del teclado en el nombre: guarda y cierra el teclado, sin mandar el formulario.
+nombre.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); nombre.blur(); } });
 // Tocar en cualquier parte del casillero abre el calendario.
 for (const campo of [llegada, salida]) {
   campo.addEventListener('click', () => { try { campo.showPicker(); } catch { /* el navegador abre el suyo */ } });
@@ -93,10 +97,10 @@ form.addEventListener('submit', (e) => {
     campo.focus();
     return;
   }
-  registrar({ tipo: 'consulta', ...d });
+  const { nombre: _, ...sinNombre } = d; // el nombre solo viaja en el mensaje de WhatsApp, nunca al contador
+  registrar({ tipo: 'consulta', ...sinNombre });
   location.href = urlWhatsApp(mensajeConsulta(d));
 });
-$('#sin-fechas').href = urlWhatsApp(mensajeSinFechas());
 $('#sin-fechas').addEventListener('click', () => registrar({ tipo: 'consulta' }));
 
 /* Botón fijo: visible mientras no se ven ni la portada ni el formulario */
