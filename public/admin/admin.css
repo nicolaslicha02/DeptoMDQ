@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.5 system-ui, sans-serif; color: #0c3547; background: #edf4f5; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #f5b83d; outline-offset: 2px; }
+h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+button, input { font: inherit; min-height: 44px; border-radius: 8px; }
+button { padding: .4rem 1rem; border: 2px solid #0c3547; background: #fff; color: #0c3547; font-weight: 600; cursor: pointer; }
+.ingreso { width: min(360px, 100% - 2rem); margin: 15vh auto; padding: 1.75rem; background: #fff; border-radius: 12px; }
+.ingreso input { width: 100%; padding: .5rem .75rem; border: 2px solid #9db8c2; }
+.ingreso button { width: 100%; background: #0c3547; color: #fff; }
+.error { color: #a32b1c; min-height: 1.5em; }
+main { width: min(820px, 100% - 2rem); margin: 1.5rem auto 3rem; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+header h1 { margin: 0; }
+.rango { display: flex; gap: .5rem; margin: 1.25rem 0; }
+.rango [aria-pressed='true'] { background: #0c3547; color: #fff; }
+.totales { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 0 0 .75rem; }
+.totales div, section { background: #fff; border-radius: 12px; padding: 1.1rem 1.25rem; }
+.totales dt { color: #4a6470; }
+.totales dd { margin: 0; font-size: 2.4rem; font-weight: 700; line-height: 1.1; }
+section { margin-bottom: .75rem; overflow-x: auto; }
+.detalle { color: #4a6470; font-size: .9rem; margin: 0 0 .75rem; }
+#grafico { display: block; width: 100%; height: 200px; border-bottom: 1px solid #9db8c2; }
+#grafico path { fill: #087ea4; }
+#grafico rect { fill: transparent; }
+#grafico g:hover path, #grafico g:focus path { fill: #0c3547; }
+#grafico g:focus { outline: none; }
+.eje { display: flex; justify-content: space-between; font-size: .8rem; color: #4a6470; margin-bottom: .75rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .5rem .45rem 0; border-bottom: 1px solid #dbe7ea; white-space: nowrap; }
+th { font-size: .85rem; white-space: normal; }
+summary { cursor: pointer; font-weight: 600; min-height: 32px; }

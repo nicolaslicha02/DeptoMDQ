@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel del departamento</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <form id="ingreso" class="ingreso" hidden>
+    <h1>Panel del departamento</h1>
+    <label for="clave">Clave</label>
+    <input type="password" id="clave" name="clave" autocomplete="current-password" required>
+    <p class="error" id="error" role="alert"></p>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <main id="panel" hidden>
+    <header>
+      <h1>Panel del departamento</h1>
+      <button type="button" id="salir">Salir</button>
+    </header>
+    <div class="rango" role="group" aria-label="Período">
+      <button type="button" data-dias="7">7 días</button>
+      <button type="button" data-dias="30" aria-pressed="true">30 días</button>
+      <button type="button" data-dias="90">90 días</button>
+    </div>
+
+    <dl class="totales">
+      <div><dt>Personas</dt><dd id="t-personas">0</dd></div>
+      <div><dt>Visitas</dt><dd id="t-visitas">0</dd></div>
+      <div><dt>Consultas por WhatsApp</dt><dd id="t-consultas">0</dd></div>
+    </dl>
+
+    <section>
+      <h2>Personas por día</h2>
+      <p class="detalle" id="detalle" aria-live="polite">Tocá una barra para ver el día.</p>
+      <svg id="grafico" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Personas por día; los números están en la tabla de abajo"></svg>
+      <div class="eje"><span id="desde"></span><span id="hasta"></span></div>
+      <details>
+        <summary>Ver como tabla</summary>
+        <table>
+          <thead><tr><th>Día</th><th>Personas</th><th>Visitas</th><th>Consultas</th></tr></thead>
+          <tbody id="tabla-dias"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <section>
+      <h2>Fechas consultadas</h2>
+      <p id="sin-consultas">Todavía no hay consultas con fechas en este período.</p>
+      <table id="tabla-fechas" hidden>
+        <thead><tr><th>Llegada</th><th>Salida</th><th>Adultos + chicos</th><th>Consultó</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <p class="detalle">“Personas” cuenta cada celular o computadora una vez por día. Este navegador ya no se cuenta.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,174 @@
+:root {
+  --mar: #0b4a6f;
+  --tinta: #113247;
+  --arena: #f3e6cc;
+  --espuma: #fffdf8;
+  --coral: #df5138;
+  --sol: #ffc857;
+  --titulos: 'Shrikhand', 'Georgia', serif;
+  --cuerpo: 'Nunito', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 1.2rem/1.65 var(--cuerpo); color: var(--tinta); background: var(--arena); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 400; line-height: 1.12; margin: 0 0 .6em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.4vw, 5rem); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); color: var(--mar); }
+h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--coral); }
+p { margin: 0 0 1rem; }
+a { color: var(--mar); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.ancho { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+.ola { display: block; width: 100%; height: clamp(34px, 6vw, 90px); fill: var(--arena); }
+
+/* Portada: el título va en el cielo de la foto */
+.portada { position: relative; display: flex; flex-direction: column; min-height: min(86vh, 1000px); color: #fff; isolation: isolate; }
+.portada picture { display: contents; }
+.portada-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; z-index: -2; }
+.portada::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(6 40 70 / .55) 0%, rgb(6 40 70 / .3) 40%, transparent 70%), linear-gradient(180deg, rgb(6 40 70 / .4) 0%, transparent 60%); }
+.portada .ola { position: absolute; bottom: -1px; left: 0; }
+.nav { display: flex; align-items: center; gap: 1.6rem; padding-block: 1.25rem; font-weight: 800; }
+.nav a { color: #fff; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.marca { margin-right: auto; font: 400 1.35rem var(--titulos); }
+.nav .nav-boton { padding: .45rem 1.15rem; border-radius: 99px; background: var(--sol); color: var(--tinta); }
+.portada-texto { padding-top: clamp(1rem, 5vh, 3.5rem); text-shadow: 0 2px 16px rgb(6 40 70 / .5); }
+.portada-texto h1 { max-width: 15ch; }
+.portada-texto p { max-width: 32ch; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; }
+
+/* La consulta es una carta por avión */
+.consulta { padding-block: 5rem; scroll-margin-top: 1rem; }
+.reserva-intro { text-align: center; margin-bottom: 2rem; }
+.carta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px;
+  background: repeating-linear-gradient(135deg, var(--coral) 0 16px, var(--espuma) 16px 28px, var(--mar) 28px 44px, var(--espuma) 44px 56px);
+  box-shadow: 0 30px 50px -28px rgb(17 50 71 / .55);
+}
+.carta-datos, .carta-mensaje { background: var(--espuma); padding: clamp(1.25rem, 3.5vw, 2.25rem); }
+.carta-datos { position: relative; }
+.carta-datos h3 { color: var(--mar); margin-bottom: 1.5rem; max-width: 9ch; min-height: 3rem; }
+.estampilla { position: absolute; top: 1rem; right: 1rem; width: 72px; height: 88px; object-fit: cover; object-position: 50% 30%; padding: 5px; background: #fff; border: 2px dashed #c9b891; rotate: 4deg; }
+fieldset { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem; min-width: 0; margin: 0 0 1.75rem; padding: 0; border: 0; }
+legend { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; padding: 0; font-weight: 800; font-size: 1.3rem; }
+legend b { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--mar); color: #fff; }
+fieldset label { display: grid; gap: .3rem; font-weight: 800; }
+input[type='date'] { width: 100%; min-width: 0; min-height: 58px; padding: .5rem .75rem; font: 700 1.15rem var(--cuerpo); color: var(--tinta); background: #fff; border: 2px solid var(--mar); border-radius: 10px; cursor: pointer; }
+input[aria-invalid='true'] { border-color: var(--coral); background: #fdecea; }
+.resumen { grid-column: 1 / -1; margin: 0; padding: .7rem 1rem; border-radius: 10px; background: var(--sol); font-weight: 800; }
+.contador { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 56px 3rem 56px; align-items: center; gap: .5rem; font-weight: 800; }
+.contador small { display: block; font-weight: 600; font-size: .9rem; }
+.contador small:empty { display: none; }
+.contador input { width: 100%; border: 0; background: none; text-align: center; font: 800 1.6rem var(--cuerpo); color: var(--tinta); }
+.contador button { height: 56px; border: 2px solid var(--mar); border-radius: 50%; background: #fff; color: var(--mar); font: 800 1.8rem/1 var(--cuerpo); cursor: pointer; }
+.contador button:disabled { opacity: .3; cursor: default; }
+fieldset .error, fieldset .ayuda, fieldset .boton { grid-column: 1 / -1; }
+.error { color: #a8321d; font-weight: 800; margin: 0; }
+.error:empty { display: none; }
+.ayuda { margin: 0; text-align: center; }
+.boton { display: inline-flex; justify-content: center; align-items: center; min-height: 56px; padding: .8rem 2rem; border: 0; border-radius: 99px; font: 800 1.15rem var(--cuerpo); text-align: center; text-decoration: none; cursor: pointer; }
+.boton-whatsapp { background: #0f7a41; color: #fff; }
+.boton-whatsapp:hover { background: #0b5f32; }
+.boton-sol { background: var(--sol); color: var(--tinta); }
+.boton-sol:hover { background: #fff; }
+.nota { margin: 0; text-align: center; }
+.nota a { display: block; margin-top: .4rem; }
+.carta-mensaje { border-top: 2px dashed #c9b891; }
+.carta-titulo { font-weight: 800; color: var(--mar); }
+.globo { margin: 0; padding: 1.1rem 1.25rem; white-space: pre-wrap; background: #dcf8c6; border-radius: 4px 16px 16px 16px; }
+
+/* El depto */
+.depto.ancho { width: min(1320px, 100% - 2.5rem); }
+.depto { padding-block: 3rem 1rem; scroll-margin-top: 1rem; }
+.depto-intro { max-width: 640px; margin: 0 auto 3rem; text-align: center; }
+.cuantos { margin: 2rem 0 0; }
+.cuantos svg { width: min(300px, 100%); margin-inline: auto; fill: var(--mar); }
+.cuantos .chicos { fill: var(--coral); }
+.cuantos figcaption { margin-top: .6rem; }
+/* Copias de fotos, como en un álbum */
+.postal { display: block; width: 100%; padding: 10px 10px 0; border: 0; border-radius: 3px; background: #fff; box-shadow: 0 1px 2px rgb(17 50 71 / .25), 0 18px 28px -18px rgb(17 50 71 / .55); cursor: zoom-in; rotate: -.7deg; transition: rotate .2s, scale .2s; }
+.postal:nth-child(even) { rotate: .8deg; }
+.pista { font-weight: 800; color: var(--mar); }
+.postal:hover, .postal:focus-visible { rotate: 0deg; scale: 1.02; z-index: 2; }
+.postal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.postal span { display: block; padding: .25rem .25rem .55rem; font: 800 1.05rem/1.3 var(--cuerpo); color: var(--tinta); }
+
+/* Fotos del depto */
+.fotos-depto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+.fotos-depto .postal img { aspect-ratio: 4 / 5; }
+.fotos-depto .apaisada img { aspect-ratio: 4 / 3; }
+
+/* Servicios, como estampillas */
+.servicios { text-align: center; padding-bottom: 3rem; }
+.servicios h3 { color: var(--mar); }
+.servicios ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .8rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.servicios li {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 150px; padding: 1.1rem .7rem; background: var(--mar); color: #fff; font-weight: 800; line-height: 1.25; rotate: -1.5deg;
+  /* borde dentado de estampilla: puntos del color del fondo mordiendo el borde */
+  position: relative; outline: 9px dotted var(--arena); outline-offset: -4px;
+}
+.servicios li::after { content: ''; position: absolute; inset: 11px; border: 1.5px solid currentColor; opacity: .5; pointer-events: none; }
+.servicios li:nth-child(3n+2) { background: var(--coral); rotate: 1.5deg; }
+.servicios li:nth-child(3n) { background: var(--sol); color: var(--tinta); rotate: -.5deg; }
+.servicios svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* La zona */
+.zona { display: flow-root; background: var(--mar); color: #fff; padding-bottom: 5rem; scroll-margin-top: 1rem; }
+.ola-arriba { margin-bottom: 3rem; rotate: 180deg; translate: 0 -2px; }
+.zona h2 { color: #fff; max-width: 18ch; }
+.zona-bajada { max-width: 46ch; }
+.paseos { list-style: none; padding: 0; margin: 2.5rem 0 3.5rem; display: grid; gap: 1.5rem; }
+.paseos strong { display: block; font: 400 1.7rem var(--titulos); color: var(--sol); }
+.paseos span { display: block; max-width: 30ch; }
+.postales { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem .9rem; margin-bottom: 3rem; }
+.postales .postal img { aspect-ratio: 3 / 4; }
+.postales .postal span { font-size: 1rem; }
+
+.pie { padding: 2rem 1.25rem 7rem; text-align: center; font-size: .95rem; border-top: 2px dashed #c9b891; }
+.barra-fija { position: fixed; z-index: 5; left: 1rem; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); box-shadow: 0 10px 30px rgb(0 0 0 / .35); }
+
+/* Visor de fotos */
+.visor { width: min(1200px, 100% - 1rem); max-height: calc(100% - 1rem); padding: .75rem; border: 0; border-radius: 6px; background: #fff; color: var(--tinta); text-align: center; }
+.visor::backdrop { background: rgb(5 28 45 / .92); }
+.visor img { max-height: 76vh; margin-inline: auto; }
+.visor p { margin: .6rem 0; font-weight: 800; }
+.visor-controles { display: flex; justify-content: center; gap: .5rem; }
+.visor button { min-height: 52px; padding: .5rem 1.1rem; border: 2px solid var(--mar); border-radius: 99px; background: none; color: var(--mar); font: 800 1rem var(--cuerpo); cursor: pointer; }
+
+@media (min-width: 820px) {
+  .carta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .carta-mensaje { order: -1; border-top: 0; border-right: 2px dashed #c9b891; }
+  .fotos-depto { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fotos-depto .postal { grid-column: span 2; }
+  .fotos-depto .apaisada { grid-column: span 3; }
+  .servicios ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .paseos { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .postales { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .postales .postal:nth-child(even) { translate: 0 1.75rem; }
+  .barra-fija { left: auto; right: 1.5rem; }
+}
+
+@media (max-width: 559px) {
+  fieldset label { grid-column: 1 / -1; }
+  .contador { grid-template-columns: minmax(0, 1fr) 48px 2rem 48px; gap: .35rem; }
+  .contador button { height: 48px; }
+  .carta { padding: 8px; }
+  .carta-datos, .carta-mensaje { padding: 1.1rem .9rem; }
+}
+
+@media (max-width: 819px) {
+  .portada::after { background: linear-gradient(180deg, rgb(6 40 70 / .5) 0%, rgb(6 40 70 / .25) 50%, transparent 70%); }
+  .nav a:not(.nav-boton) { display: none; }
+  .marca { font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .postal { transition: none; }
+}

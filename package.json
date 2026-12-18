@@ -1,0 +1,13 @@
+{
+  "name": "depto-mdq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "celular": "node scripts/dev.mjs --celular",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.14"
+  }
+}

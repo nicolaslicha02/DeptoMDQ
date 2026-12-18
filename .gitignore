@@ -1,0 +1,13 @@
+# Cosas de la compu
+node_modules/
+.env
+.data/
+.netlify/
+.playwright-mcp/
+
+# Fotos que la pagina no usa (se quedan en tu compu, no se suben).
+# Las del celular ademas guardan la ubicacion GPS y el repositorio es publico.
+# La pagina solo usa las de public/img/
+/1000*.jpg
+/WhatsApp Image*.jpeg
+/fotos-originales/
